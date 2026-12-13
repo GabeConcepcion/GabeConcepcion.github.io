@@ -143,56 +143,95 @@ h2::before { counter-increment: sections; content: '0' counter(sections) ' /'; f
   transition: border-color .2s;
 }
 #kinematics-project:hover { transform: none; border-color: #6e9088; }
-.goalie-overview { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.6rem; margin-bottom: 1.25rem; }
-.goalie-overview > div { flex: 1 1 430px; min-width: 0; }
-.goalie-title-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .8rem; }
-.goalie-title-row h3 { margin: 0; color: var(--cream); font: 600 clamp(1.52rem, 2.6vw, 2.05rem)/1.3 'DM Sans', sans-serif; letter-spacing: -.025em; }
-.goalie-privacy { color: #c0cfc4; font: 500 .68rem/1.4 'DM Mono', monospace; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 2px; padding: .25rem .45rem; }
-#kinematics-project .goalie-summary { margin: 0; color: var(--text); font: 400 1rem/1.74 'DM Sans', sans-serif; max-width: 810px; }
-#kinematics-project .goalie-summary strong { color: var(--cream); font-weight: 600; }
-#toggleKinematicsBtn,
-#shootPuckBtn {
-  appearance: none; background: #bdd8cf; color: #162726;
-  border: 1px solid #d8ebe5; border-radius: 3px;
-  padding: .78rem 1.25rem; font: 700 .84rem/1.4 'DM Sans',sans-serif;
-  cursor: pointer; transition: background-color .16s,border-color .16s;
-  box-shadow: none;
+#kinematics-project aside, #kinematics-project output, #kinematics-project label { font:500 12px/1.5 'DM Mono',monospace; color:#c0cfc4; }
+#kinematics-project .goalie-tools span { font:500 12px/1.5 'DM Mono',monospace; }
+#kinematics-project p { max-width:none; }
+#kinematics-project #replay:fullscreen { display:flex; flex-direction:column; justify-content:center; background:#0c1927; }
+#kinematics-project #replay:fullscreen video { max-height:calc(100% - 54px); object-fit:contain; }
+#kinematics-project #sim, #kinematics-project #replay { scroll-margin-top:12px; }
+#kinematics-project .project-heading, #kinematics-project footer, #kinematics-project nav, #kinematics-project .settings { display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:space-between; }
+#kinematics-project h3 { font-size:clamp(24px,3vw,32px); line-height:1.22; font-weight:600; letter-spacing:-.04em; margin:0; }
+#kinematics-project aside { border:1px solid #455752; padding:4px 8px; font-size:11px; letter-spacing:.05em; }
+#kinematics-project p { color:#d0d9d3; margin:14px 0 20px; }
+#kinematics-project video, #kinematics-project canvas { display:block; width:100%; border-radius:3px; background:#0c1927; }
+#kinematics-project video { aspect-ratio:16/9; cursor:pointer; }
+#kinematics-project canvas { touch-action:none; cursor:crosshair; height:auto; }
+#kinematics-project nav { background:#0c1927; padding:0 14px 10px; flex-wrap:nowrap; gap:12px; }
+#kinematics-project input { accent-color:#bdd8cf; min-width:0; cursor:pointer; }
+#kinematics-project nav input { flex:1; }
+#kinematics-project button, #kinematics-project summary { cursor:pointer; font:700 14px 'DM Sans',system-ui; color:#bdd8cf; }
+#kinematics-project button { padding:12px 18px; border-radius:3px; border:1px solid #d8ebe5; background:#bdd8cf; color:#162726; }
+#kinematics-project button:disabled { opacity:.65; cursor:default; }
+#kinematics-project .settings button { min-width:120px; }
+#kinematics-project button:hover { background:#d8ebe5; }
+#kinematics-project nav button { background:none; border:none; padding:7px; color:#cfddd7; }
+#kinematics-project nav button:hover, #kinematics-project summary:hover { background:none; color:white; }
+#kinematics-project footer { margin:20px 0; }
+#kinematics-project details { flex:1; }
+#kinematics-project details[open] { flex-basis:100%; }
+#kinematics-project details p { font-size:15px; max-width:76ch; }
+#kinematics-project .goalie-tools { display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid #354340; padding-top:20px; }
+#kinematics-project .goalie-tools span { background:#263433; padding:4px 9px; border:1px solid #445b57; border-radius:2px; color:#cfddd7; }
+#kinematics-project .settings { padding:15px; background:#0c1927; }
+#kinematics-project .settings input[type=range] { display:block; width:130px; }
+#kinematics-project .settings input[type=checkbox] { vertical-align:middle; }
+#kinematics-project .stats { display:flex; align-items:center; flex-wrap:wrap; gap:14px 24px; background:#112331; padding:14px 16px; border-top:1px solid #354953; }
+#kinematics-project .stats div { flex:1; font:12px/1.5 'DM Mono',monospace; color:#bad0d6; white-space:nowrap; }
+#kinematics-project .stats output { display:block; color:#fff; font-size:17px; font-variant-numeric:tabular-nums; }
+#kinematics-project .stats .split output { color:#91e4c7; font-size:14px; }
+#kinematics-project #reset { background:transparent; color:#bdd8cf; border-color:#46635f; padding:9px 12px; }
+#kinematics-project #reset:hover { background:#263433; }
+#kinematics-project #result { color:#f5d583; }
+#kinematics-project #sim p { font-size:14px; margin:0; padding:14px; background:#0c1927; }
+#kinematics-project [hidden] { display:none; }
+@media(max-width:700px){
+#kinematics-project aside { display:none; }
+#kinematics-project p { font-size:15px; }
+#kinematics-project footer { align-items:stretch; flex-direction:column; }
+#kinematics-project nav { gap:5px; padding:0 4px; }
+#kinematics-project nav button { font-size:12px; }
+#kinematics-project canvas { max-height:none; }
 }
-#toggleKinematicsBtn {
-  display: inline-flex; align-items: center; gap: .55rem; margin-top: .1rem; flex: 0 0 auto;
-  background: #bdd8cf !important;
-  border-color: #d8ebe5 !important;
+#kinematics-project #shoot, #kinematics-project canvas { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+#kinematics-project #pass { touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+#kinematics-project .touch-help { display:none; }
+@media (any-pointer:coarse), (max-width:650px) {
+  #kinematics-project .mouse-help { display:none; }
+  #kinematics-project .touch-help { display:block; }
+  #kinematics-project .settings button { min-height:48px; }
+  #kinematics-project .settings label:has(#predict) { display:flex; align-items:center; gap:8px; min-height:40px; }
+  #kinematics-project #predict, #kinematics-project #noise { width:20px; height:20px; }
 }
-#toggleKinematicsBtn:hover { background: #cae1d9 !important; border-color: #e4f0ec !important; }
-#shootPuckBtn:hover { background: #cae1d9; border-color: #e4f0ec; }
-.goalie-stack { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1.2rem 0 .15rem; border-top: 1px solid var(--line-soft); }
-.goalie-stack span { font: 500 .77rem/1.45 'DM Mono',monospace; border: 1px solid #445b57; color: #cfddd7; padding: .3rem .55rem; border-radius: 2px; background: #263433; }
-#kinematicsDrawer { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.goalie-instructions { font: 400 .81rem/1.7 'DM Mono',monospace; color: #c6d6cf; }
-.rink-container {
-  position: relative;
-  width: 100%;
-  max-width: 740px;
-  margin: 0 auto;
-  overflow: hidden;
-  border: 5px solid #435b60;
-  border-radius: 11px;
-  background: #e6f0f4;
-  box-shadow: 0 12px 26px rgba(0,0,0,.15);
-  cursor: crosshair;
+@media(max-width:650px){
+#kinematics-project .settings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:10px; }
+#kinematics-project .settings input[type=range] { width:100%; height:28px; }
+#kinematics-project .settings button { grid-row:1; min-width:0; min-height:48px; padding:8px; }
+#kinematics-project .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 4px; padding:12px; }
+#kinematics-project .stats .split { grid-row:2; }
+#kinematics-project .stats .split:nth-child(5) { grid-column:2/4; justify-self:end; }
+#kinematics-project #reset { grid-column:3; grid-row:3; }
+#kinematics-project #result { grid-column:1/3; grid-row:3; }
+#kinematics-project .settings label:has(#predict) { grid-column:1/-1; }
 }
-#goalieCanvas { display: block; width: 100%; height: auto; touch-action: none; }
-.mobile-stick-readout { display: none; }
-#kinematics-project .telemetry-hud {
-  position: absolute; top: 12px; left: 16px;
-  font: 500 12px/1.62 'DM Mono',monospace; color: #304d58;
-  pointer-events: none; background: rgba(246,250,252,.92);
-  padding: 8px 12px; border-radius: 6px; border: 1px solid #98b4be; display: block;
+#kinematics-project #lab { background:#112331; padding:12px 16px; border-top:1px solid #354953; }
+#kinematics-project #lab summary { font-size:15px; }
+#kinematics-project #lab p { background:none; padding:10px 0; color:#cad9df; }
+#kinematics-project #lab label { display:inline-flex; align-items:center; margin:4px 16px 4px 0; gap:6px; cursor:pointer; }
+#kinematics-project #lab output { display:block; margin-top:10px; color:#91e4c7; line-height:1.9; }
+#kinematics-project .diagnostics { display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; margin:14px 0; }
+#kinematics-project .diagnostics section { border-top:1px solid #354953; padding-top:12px; min-width:0; }
+#kinematics-project .diagnostics h4 { font:500 13px 'DM Mono',monospace; color:#bdd8cf; margin:0 0 10px; text-transform:uppercase; }
+#kinematics-project .liveRead { grid-column:1/-1; display:flex; align-items:center; gap:18px; }
+#kinematics-project .stick { width:74px; height:74px; border-radius:50%; flex:none; border:2px solid #638694; display:grid; place-items:center; background:linear-gradient(#486273,#486273) center/100% 1px no-repeat,linear-gradient(#486273,#486273) center/1px 100% no-repeat,#183343; }
+#kinematics-project #knob { width:24px; height:24px; border-radius:50%; background:#e599bc; border:3px solid #112331; outline:1px solid #e599bc; }
+#kinematics-project #lab .diagnostics output { font-size:13px; margin:0; line-height:1.65; }
+#kinematics-project #lab #events { white-space:pre-wrap; color:#d0d9d3; font-size:12px; min-height:10em; }
+#kinematics-project .diagnostics dl { margin:0; display:grid; grid-template-columns:1fr auto; gap:4px; font-size:14px; }
+#kinematics-project .diagnostics dd { margin:0; color:#91e4c7; font-variant-numeric:tabular-nums; }
+@media(max-width:720px){
+#kinematics-project .diagnostics { grid-template-columns:1fr; }
+#kinematics-project .liveRead { gap:12px; }
 }
-.telemetry-hud > div { white-space: nowrap; }
-#kinematics-project .telemetry-controls { color: #d9e5e0; }
-#kinematics-project #goalieLatencySelect { background: #f4f9fb !important; border-color: #7f9fa9 !important; color: #17313a !important; border-radius: 3px !important; }
-#kinematics-project input[type=range],#kinematics-project input[type=checkbox] { accent-color: #8eb8c3 !important; }
 
 /* Technical background occupies little real estate but retains substance. */
 .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; }
@@ -222,52 +261,37 @@ h2::before { counter-increment: sections; content: '0' counter(sections) ' /'; f
   .card-header { flex-wrap: wrap; }
   .infra-card .card-title { font-size: 1.3rem; }
   #dynamic-hunts .card-title { font-size: 1.19rem; }
-  .goalie-title-row h3 { font-size: 1.62rem; }
   #kinematics-project { padding: 1rem; }
-  #kinematics-project .telemetry-hud {
-    position: static !important;
-    order: -1 !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    border: 0 !important;
-    border-bottom: 1px solid #9ab1ba !important;
-    border-radius: 0 !important;
-    padding: 11px 12px !important;
-    font-size: 11px !important;
-    line-height: 1.5 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 3px !important;
-    overflow: visible !important;
-  }
-  .telemetry-hud > div {
-    width: 100%;
-    white-space: normal !important;
-    overflow-wrap: anywhere;
-  }
-  .rink-container { display: flex !important; flex-direction: column !important; }
-  .mobile-stick-readout {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    max-width: 740px;
-    margin: .45rem auto 0;
-    color: #d2e0dc;
-    font: 500 .72rem/1.5 'DM Mono', monospace;
-  }
-  .mobile-stick-readout strong { color: #b7d8cc; font-weight: 500; white-space: nowrap; }
-  .telemetry-controls,.telemetry-controls-group { flex-direction: column !important; align-items: stretch !important; gap: 12px !important; width: 100%; }
-  .telemetry-control-row { display: flex !important; justify-content: space-between !important; align-items: center !important; }
-  .telemetry-control-select { flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; }
-  #goalieLatencySelect { max-width: 100%; width: 100%; }
-  #shootPuckBtn { width: 100%; text-align: center; }
   .skills-grid { grid-template-columns: 1fr; gap: .65rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .links a,#kinematics-project,#toggleKinematicsBtn,#shootPuckBtn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .links a,#kinematics-project { transition: none; } }
 
-@media (max-width: 355px) {
-  .mobile-stick-readout { flex-wrap: wrap; gap: .25rem .6rem; }
+/* Full portfolio layout */
+header { padding-bottom: .65rem; }
+h2, #kinematics-project { scroll-margin-top: 1rem; }
+#kinematics-project { margin-top: 1.4rem; border-left: 3px solid #86b8a9; }
+#kinematics-project .project-heading { margin-top: .85rem; }
+#kinematics-project h3 { font-size: clamp(1.32rem, 2.4vw, 1.75rem); letter-spacing: -.025em; }
+.report-index { display: inline-block; color: var(--accent-strong); font-size: .9rem; margin-top: 1rem; text-underline-offset: .35rem; }
+@media (min-width: 601px) { .skills-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+header .credentials { margin-top: 1.65rem; padding: 1.1rem 0 0; border-bottom: 0; }
+#kinematics-project .demo-note { margin: 0 0 .9rem; font-size: .9rem; line-height: 1.55; color: #bdd1c9; }
+#kinematics-project footer details h4 { margin: 1.25rem 0 .35rem; font-size: 1.05rem; color: var(--cream); }
+#kinematics-project footer details p { margin: .35rem 0 .85rem; }
+#kinematics-project .project-heading { align-items: baseline; }
+#kinematics-project .project-heading h3 { flex: 1 1 520px; }
+.profile-footer a:last-child { margin-left: auto; }
+@media (max-width: 600px) {
+  .links { gap: .75rem 1rem; }
+  .subtitle { font-size: clamp(.78rem,3.65vw,1rem); }
+  .profile-footer a:last-child { margin-left: 0; }
 }
+
+#goalie-case-study { scroll-margin-top: 1.5rem; }
+#kinematics-project footer details .finding {
+  border-left: 3px solid var(--accent);
+  background: #182422;
+  margin: 1.2rem 0;
+  padding: .95rem 1.1rem;
+}
+#kinematics-project footer details .finding b { color: var(--cream); }

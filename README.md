@@ -11,6 +11,21 @@ This repository powers [gabeconcepcion.com](https://gabeconcepcion.com/). The po
 - **Azure honeypot.** A Windows virtual machine records failed sign-ins. The project traces Windows Event ID 4625 from collection in Log Analytics to visualization in Microsoft Sentinel using KQL. [Read the deployment report](https://github.com/GabeConcepcion/Honeypot-Report)
 - **Real-Time Goalie Assistance with Computer Vision.** I built a computer vision pipeline, a controller, and a Windows test harness to control a hockey goalie in a video game. [Watch the replay and try the simulator](https://gabeconcepcion.com/#kinematics-project) · [Read the engineering case study](https://gabeconcepcion.com/#goalie-case-study)
 
+## CI/CD with GitHub Actions
+
+I built a [two-job workflow](.github/workflows/pages.yml) to publish the portfolio to GitHub Pages. It runs on pushes to `main` or by manual request. [View deployment history](https://github.com/GabeConcepcion/GabeConcepcion.github.io/actions/workflows/pages.yml)
+
+| Job | Responsibilities | Token permissions |
+| --- | --- | --- |
+| Build | Generate the text files and [simulator page](https://gabeconcepcion.com/simulator/), version the assets, and upload the site as a single artifact. | `contents: read`, `pages: read` |
+| Deploy | Wait for a successful build with `needs: build`, then publish that artifact through the `github-pages` environment. | `pages: write`, `id-token: write` |
+
+**Deployment reliability.** I separated the jobs after a deployment could not find the site artifact even though the upload step had succeeded. The split keeps publishing permissions out of the build and lets me retry a failed deployment while the artifact is available. [See the first successful two-job run](https://github.com/GabeConcepcion/GabeConcepcion.github.io/actions/runs/49413467973)
+
+**Cache management.** The build adds the first 12 characters of each file's SHA-256 hash to the stylesheet and simulator script URLs. Editing the script gives it a fresh URL while browsers can reuse the unchanged stylesheet. The build also preserves older asset paths for cached pages.
+
+**Content automation.** A [Python script](.github/scripts/build_portfolio.py) extracts static content from [index.html](site/index.html) to generate [index.md](https://gabeconcepcion.com/index.md) and [llms.txt](https://gabeconcepcion.com/llms.txt). Both files ship with the site and stay out of Git. The build fails if required portfolio sections or asset references are missing.
+
 ## Goalie Computer Vision Notes
 
 A pass across the net forces the goalie to choose when to move. React too early and the puck carrier can shoot into the exposed corner. React too late and the receiver can score before the goalie arrives.
@@ -50,25 +65,7 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --dir
 
 The [site directory](site/) is the web root. Edit [index.html](site/index.html) for page content, [styles.css](site/assets/css/styles.css) for styling, and [the simulator](site/assets/goalie/simulator.js) for interactive behavior.
 
-## Deployment & CI/CD
-
-The portfolio is hosted on GitHub Pages with automated
-deployments through GitHub Actions and Cloudflare CDN caching.
-
-The [Pages workflow](.github/workflows/pages.yml) publishes the contents of `site/` at the domain root. It also copies the previous asset paths into the deployment so cached pages and existing links keep working.
-
-- Automated deployments on commits to the main branch.
-- SHA-256 content hashing for CSS and JavaScript assets.
-- Automatic cache invalidation through versioned asset URLs.
-- Build artifact packaging and deployment.
-- Deployment status monitoring through GitHub Actions.
-
-### Markdown and AI directory
-
-Edit `site/index.html` to update the portfolio. Each Pages build generates [index.md](https://gabeconcepcion.com/index.md)
-and [llms.txt](https://gabeconcepcion.com/llms.txt) before uploading the site.
-The generated files stay out of Git. Only static content is included. Reports loaded
-by JavaScript at runtime are available through the investigation repository link.
+### Generated text files
 
 To preview locally, install `beautifulsoup4==4.13.4` in a Python environment and run
 `python .github/scripts/build_portfolio.py` from the repository root. When changing

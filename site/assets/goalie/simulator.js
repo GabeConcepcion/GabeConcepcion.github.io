@@ -610,4 +610,8 @@
     const active=opening?sim:replay
     if(opening||active.getBoundingClientRect().top<0)active.scrollIntoView({block:'start'})
   }
+  // Open the interactive view on the dedicated LinkedIn landing page.
+  if(location.pathname === '/simulator/' && !location.hash){
+    toggle.click()
+  }
 })()

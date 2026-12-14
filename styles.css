@@ -295,3 +295,49 @@ header .credentials { margin-top: 1.65rem; padding: 1.1rem 0 0; border-bottom: 0
   padding: .95rem 1.1rem;
 }
 #kinematics-project footer details .finding b { color: var(--cream); }
+
+/* Case study — video and controller feedback */
+.control-loop {
+  margin: 1.3rem 0 1.65rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #151e1f;
+  color: var(--muted);
+  font: 400 14px/1.5 'DM Sans', sans-serif;
+  container-type: inline-size;
+}
+.control-loop figcaption {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;
+  padding:16px 22px; gap:4px 14px; border-bottom:1px solid #344542;
+}
+.control-loop strong {font-size:18px;letter-spacing:-.02em;color:var(--cream)}
+.control-loop span {font:500 11px/1.5 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.control-loop ol {
+  margin:0; padding:22px 12px 0; display:grid;grid-template-columns:repeat(4,1fr);
+  list-style:none; counter-reset:stage;
+  background:radial-gradient(#344342 0.7px,transparent 1px) top left/15px 15px repeat-x;
+}
+.control-loop li {position:relative; padding:0 12px; margin:0; counter-increment:stage;text-align:center;color:var(--text); font:inherit}
+.control-loop b {display:block;color:var(--cream); font-size:15px;margin-bottom:5px}
+.control-loop b:before {content:'0' counter(stage) ' ';font:500 12px 'DM Mono',monospace;color:var(--accent)}
+.control-loop svg {display:block;margin:0 auto 12px;width:128px;height:74px;stroke:currentColor;color:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.control-loop .thin {stroke-width:1.3;opacity:.65}
+.control-loop .puck {fill:#ffac7f; stroke:none}
+.control-loop li:not(:last-child):after {content:'⟶'; font:24px/1 Arial,sans-serif;position:absolute;top:25px;left:100%;transform:translateX(-50%);color:var(--accent)}
+.control-loop .loop-return {position:relative;text-align:center; margin:24px 0 18px; padding:15px 16px 0}
+.control-loop .loop-return:before {content:'';position:absolute;left:calc(12.5% + 9px);right:calc(12.5% + 9px);top:-11px;height:12px;border:1px solid #78a99a;border-top:0;border-radius:0 0 5px 5px}
+.control-loop .loop-return:after {content:'';position:absolute;left:calc(12.5% + 6px);top:-11px;width:6px;height:6px;border:solid var(--accent);border-width:1.5px 1.5px 0 0;transform:rotate(-45deg)}
+.control-loop .loop-return span {margin-right:8px}
+@container (max-width: 755px) {
+  .control-loop figcaption {flex-direction:column-reverse;align-items:start;padding:14px 16px}
+  .control-loop strong {font-size:16px}
+  .control-loop ol {display:block;padding:8px 12px 8px 18px}
+  .control-loop li {display:flex;text-align:left;align-items:center;gap:10px;padding:13px 0;font-size:13px}
+  .control-loop b {font-size:14px;margin:0 0 2px}
+  .control-loop svg {width:26%;max-width:100px;height:auto;flex:none;margin:0}
+  .control-loop li:not(:last-child):after {top:100%;left:min(13%,50px);font-size:17px;transform:translate(-50%,-50%) rotate(90deg)}
+  .control-loop .loop-return {text-align:left;margin:0 14px;padding:12px 0 14px 5px;border-top:1px solid var(--line);font-size:13px}
+  .control-loop .loop-return span {display:block;margin-bottom:4px}
+  .control-loop .loop-return span:before {content:'↺  ';font-size:15px}
+  .control-loop .loop-return:before,.control-loop .loop-return:after {display:none}
+}

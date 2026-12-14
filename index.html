@@ -161,6 +161,52 @@
       <footer>
         <details id="goalie-case-study">
           <summary>Explore the engineering case study</summary>
+          <figure class="control-loop" aria-label="System architecture">
+            <figcaption><strong>From video to controller input</strong><span>System architecture</span></figcaption>
+            <ol>
+              <li>
+                <svg viewBox="0 0 128 74" aria-hidden="true">
+                  <path opacity=".35" d="M16 50V7h77m-70 50V14h77"/>
+                  <rect x="30" y="21" width="78" height="45" rx="4"/>
+                  <path class="thin" d="M31 31h76M31 58h76M56 58a13 10 0 0 1 26 0M62 59v4h14v-4"/>
+                  <g class="thin"><ellipse cx="47" cy="43" rx="9" ry="6"/><ellipse cx="91" cy="43" rx="9" ry="6"/></g>
+                  <circle class="puck" cx="51" cy="41" r="3"/>
+                </svg>
+                <div><b>HDMI capture</b>Receive 1080p video with about 70 ms of delay.</div>
+              </li>
+              <li>
+                <svg viewBox="0 0 128 74" aria-hidden="true">
+                  <path class="thin" d="M16 25V11h14m68 0h14v14m0 24v14H98m-68 0H16V49M17 53h94"/>
+                  <rect x="34" y="21" width="22" height="28" rx="2"/>
+                  <rect x="82" y="16" width="19" height="25" rx="2" opacity=".65"/>
+                  <path d="m41 29 6 7-7 8m7-8 6 8 10 4m25-26 6 7-6 7m6-7 4 6"/>
+                  <circle class="puck" cx="67" cy="49" r="3"/>
+                  <circle cx="67" cy="49" r="8" stroke-dasharray="3 3"/>
+                </svg>
+                <div><b>Vision &amp; tracking</b>Locate the puck and skaters relative to the goal.</div>
+              </li>
+              <li>
+                <svg viewBox="0 0 128 74" aria-hidden="true">
+                  <path class="thin" d="M12 57h104M51 58v8h32v-8M43 57a24 17 0 0 1 48 0"/>
+                  <path fill="currentColor" fill-opacity=".09" d="M51 57 28 13l55 44"/>
+                  <path stroke-dasharray="4 4" d="m28 13 68 9-30 26"/>
+                  <circle cx="96" cy="22" r="5"/><circle cx="66" cy="48" r="5" fill="#172021"/>
+                  <circle class="puck" cx="28" cy="13" r="3.5"/>
+                </svg>
+                <div><b>Prediction</b>Use the shot angle and likely pass to choose a goalie position.</div>
+              </li>
+              <li>
+                <svg viewBox="0 0 128 74" aria-hidden="true">
+                  <path d="M47 17h34q16-5 21 13l6 23q2 17-12 10L82 51H46L32 63q-14 7-12-10l6-23q5-18 21-13Z"/>
+                  <circle cx="43" cy="34" r="10" class="thin"/><path d="M43 34l10-6"/>
+                  <circle class="puck" cx="53" cy="28" r="4"/>
+                  <path class="thin" d="M60 40h8M80 33h2m10 0h2m-8-6h2m-2 12h2" style="stroke-width:3"/>
+                </svg>
+                <div><b>Virtual gamepad</b>Translate the position change into an analog stick command.</div>
+              </li>
+            </ol>
+            <div class="loop-return"><span>Visual feedback</span> Subsequent frames show how far the goalie moved.</div>
+          </figure>
           <h4>How capture delay affects positioning</h4>
           <p>The HDMI capture setup introduced approximately 70 ms of delay. At 60 frames per second, the controller received each image just over four frames after the action occurred.</p>
           <p>That delay matters most on a pass across the front of the net. Moving toward the receiver too early leaves the near post exposed. Waiting for the receiver to shoot can leave the goalie halfway across the crease when the puck arrives.</p>

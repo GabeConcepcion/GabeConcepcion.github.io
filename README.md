@@ -13,7 +13,7 @@ This repository powers [gabeconcepcion.com](https://gabeconcepcion.com/). The po
 
 ## CI/CD with GitHub Actions
 
-I built a [two-job workflow](.github/workflows/pages.yml) to publish the portfolio to GitHub Pages. It runs on pushes to `main` or by manual request. [View deployment history](https://github.com/GabeConcepcion/GabeConcepcion.github.io/actions/workflows/pages.yml)
+I built a [two-job workflow](.github/workflows/pages.yml) to publish the portfolio to GitHub Pages. Pushes to `main` trigger deployment only when they change `site/`, `CNAME`, the [portfolio generator](.github/scripts/build_portfolio.py), or the workflow itself. README-only changes skip deployment. You can also run the workflow manually. [View deployment history](https://github.com/GabeConcepcion/GabeConcepcion.github.io/actions/workflows/pages.yml)
 
 | Job | Responsibilities | Token permissions |
 | --- | --- | --- |

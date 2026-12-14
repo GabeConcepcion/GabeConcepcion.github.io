@@ -3,6 +3,11 @@ name: Publish portfolio
 on:
   push:
     branches: [main]
+    paths:
+      - 'site/**'
+      - 'CNAME'
+      - '.github/scripts/build_portfolio.py'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 concurrency:

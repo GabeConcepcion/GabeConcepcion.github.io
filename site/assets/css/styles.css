@@ -275,6 +275,10 @@ h2, #kinematics-project { scroll-margin-top: 1rem; }
 .report-index { display: inline-block; color: var(--accent-strong); font-size: .9rem; margin-top: 1rem; text-underline-offset: .35rem; }
 @media (min-width: 601px) { .skills-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 header .credentials { margin-top: 1.65rem; padding: 1.1rem 0 0; border-bottom: 0; }
+#kinematics-project .demo-context { border-left: 3px solid var(--accent); padding: 0 0 0 14px; margin-bottom: 14px; }
+#kinematics-project .demo-context h4 { margin: 0; color: var(--cream); font-size: 1.05rem; }
+#kinematics-project #sim .demo-context p { padding: 0; margin: 5px 0; background: transparent; line-height: 1.45; }
+#kinematics-project .demo-context a { color: var(--accent); font-size: 14px; text-underline-offset: 3px; }
 #kinematics-project .demo-note { margin: 0 0 .9rem; font-size: .9rem; line-height: 1.55; color: #bdd1c9; }
 #kinematics-project footer details h4 { margin: 1.25rem 0 .35rem; font-size: 1.05rem; color: var(--cream); }
 #kinematics-project footer details p { margin: .35rem 0 .85rem; }

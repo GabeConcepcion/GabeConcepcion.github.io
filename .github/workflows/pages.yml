@@ -48,9 +48,9 @@ jobs:
           share = html.replace("<head>", '<head><base href="/">', 1)
           share = share.replace('href="https://gabeconcepcion.com/"', 'href="https://gabeconcepcion.com/simulator/"', 1)
           share = share.replace('property="og:url" content="https://gabeconcepcion.com/"', 'property="og:url" content="https://gabeconcepcion.com/simulator/"')
-          share = re.sub(r"<title>.*?</title>", "<title>Interactive Goalie Simulator | Gabriel Concepcion</title>", share)
-          share = re.sub(r'property="og:title" content="[^"]*"', 'property="og:title" content="Interactive Goalie Simulator | Gabriel Concepcion"', share)
-          share = re.sub(r'property="og:description" content="[^"]*"', 'property="og:description" content="Pass, shoot and compare goalie positioning with prediction enabled or disabled."', share)
+          share = re.sub(r"<title>.*?</title>", "<title>Goalie Assistance with Computer Vision | Interactive Demo</title>", share)
+          share = re.sub(r'property="og:title" content="[^"]*"', 'property="og:title" content="Goalie Assistance with Computer Vision | Interactive Demo"', share)
+          share = re.sub(r'property="og:description" content="[^"]*"', 'property="og:description" content="Explore a browser simulation of a real-time accessibility system. The original uses live HDMI video and a virtual gamepad. The demo uses simulated positions."', share)
           (demo / "index.html").write_text(share, encoding="utf-8")
 
           # Preserve URLs used by cached pages and existing external links.

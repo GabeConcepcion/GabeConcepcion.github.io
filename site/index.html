@@ -105,14 +105,19 @@
     <article class="card" id="kinematics-project">
       <div class="project-kicker">Applied engineering / Computer vision</div>
       <div class="project-heading"><h3>Real-Time Goalie Assistance with Computer Vision</h3><aside>PROPRIETARY / CLOSED SOURCE</aside></div>
-      <p>This accessibility tool controls a virtual hockey goalie during offline play. It tracks the puck and skaters in live HDMI video, anticipates passes across the net, and translates positioning decisions into gamepad commands.</p>
-      <p class="demo-note">I built the computer vision pipeline, the controller, and a Windows test harness that compares each command with the movement visible in captured video.</p>
-      <p class="demo-note"><b>Simulated replay.</b> Watch skater 21 switch to the backhand. When a defender blocks the puck from view, the hollow ring marks its estimated position.</p>
+      <p>I built a real-time accessibility system that controls the goalie during offline play in a hockey video game. It analyzes live video from an HDMI capture card, tracks the puck and skaters, and sends commands through a virtual gamepad.</p>
+      <p class="demo-note">To test how quickly the goalie responded, I built a Windows tool that compares each command with the movement visible in later video frames.</p>
       <section id="replay">
+        <p class="demo-note"><b>Staged replay.</b> This animation illustrates what the vision system tracks. Watch skater 21 switch to the backhand. When a defender blocks the puck from view, the hollow ring marks its estimated position.</p>
         <video muted loop playsinline preload="metadata" poster="assets/goalie/poster.png" src="assets/goalie/play.mp4" aria-label="Simulated hockey play with tracking overlays and a goalie save"></video>
         <nav aria-label="Replay controls"><button id="pause">Play</button><input id="seek" aria-label="Replay time" type="range" min="0" max="21.27" step=".01" value="0"><output id="time">0:00 / 0:21</output><button id="expand">Fullscreen</button></nav>
       </section>
-      <section id="sim" hidden>
+      <section id="sim" hidden aria-labelledby="demo-title">
+        <div class="demo-context">
+          <h4 id="demo-title">Goalie positioning · Interactive demo</h4>
+          <p>My accessibility system uses live HDMI video to control a goalie in a hockey video game. This browser demo uses simulated puck and skater positions to show how the goalie anticipates a pass.</p>
+          <a href="/#goalie-case-study">Read how the computer vision system works →</a>
+        </div>
         <p class="touch-help">Drag on the ice to move. Tap <b>Shoot</b> for a quick shot, or drag the button sideways to aim and release to shoot. For a one-timer, tap <b>Pass</b> and then <b>Shoot</b> before the puck arrives.</p>
         <p class="mouse-help">Move the pointer to steer. Right-click to pass, or left-click to shoot. Hold and drag sideways to aim. For a one-timer, shoot while the pass is in flight. Keyboard controls are the arrow keys to move, P to pass, and Space to shoot.</p>
         <canvas width="1000" height="660" aria-label="Interactive rink. Use the arrow keys to move and space to shoot." tabindex="0"></canvas>
@@ -232,7 +237,7 @@
           <p>The controller now accounts for the minimum input required to initiate movement. To diagnose a missed save, I compare the detected puck position, the requested goalie position, and the outgoing stick command with the movement captured on video.</p>
 
           <h4>Testing prediction in the simulator</h4>
-          <p>The browser demo uses synthetic detections and a simplified controller. The save percentages reflect shots taken during your session. The replay illustrates the full system’s tracking and positioning decisions with a staged play.</p>
+          <p>The browser demo uses synthetic detections and a simplified controller. Save percentages measure only this browser session. They cannot tell you how accurately the original system tracks the puck or makes saves. The replay illustrates the full system’s tracking and positioning decisions with a staged play.</p>
           <p>Keep shot speed and capture delay fixed. Try several one-timers with prediction enabled, then repeat from the same positions with prediction disabled. Compare the save rates and open <b>Engineering View</b> to inspect the first shot forecast, the prediction error, and the timing of the goalie’s response.</p>
         </details>
         <button type="button" id="switchMode" aria-controls="sim" aria-expanded="false">Try interactive simulator →</button>

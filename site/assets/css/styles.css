@@ -345,3 +345,28 @@ header .credentials { margin-top: 1.65rem; padding: 1.1rem 0 0; border-bottom: 0
   .control-loop .loop-return span:before {content:'↺  ';font-size:15px}
   .control-loop .loop-return:before,.control-loop .loop-return:after {display:none}
 }
+
+/* Hardware and processing figures for the original system */
+.control-loop .system-metrics {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  background: #20312e;
+  color: var(--text);
+}
+.system-metrics > div { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; }
+.system-metrics > div + div { border-left: 1px solid var(--line); }
+.system-metrics dt { font: 500 14px/1.35 'DM Sans', sans-serif; }
+.system-metrics dd { margin: 0; font: 500 32px/1.15 'DM Mono', monospace; letter-spacing: -.055em; color: var(--cream); white-space: nowrap; }
+.system-metrics dd small { font-size: 17px; letter-spacing: -.02em; color: var(--accent); margin-left: -.35em; }
+.system-metrics > div:nth-child(2) dd { color: var(--accent); }
+@container (max-width: 595px) {
+  .control-loop .system-metrics { grid-template-columns: 1fr; padding: 3px 14px; }
+  .system-metrics > div { flex-direction: row; justify-content: space-between; padding: 10px 0; }
+  .system-metrics > div + div { border-left: none; border-top: 1px solid #354a45; }
+  .system-metrics dt { font-size: 13px; }
+  .system-metrics dd { font-size: 20px; }
+  .system-metrics dd small { font-size: 13px; }
+}

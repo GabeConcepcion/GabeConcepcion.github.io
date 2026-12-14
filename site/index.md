@@ -1,41 +1,57 @@
-# Gabe (Gabriel) U Concepcion — IT Support Specialist & Security Analyst
+# Gabriel U. Concepcion (Gabe Concepcion)
 
-- Location: Texas, USA
-- Degree: B.S. in Software Engineering, Western Governors University (Graduated April 2026)
-- Website: https://gabeconcepcion.com/
-- GitHub: https://github.com/GabeConcepcion
-- LinkedIn: https://www.linkedin.com/in/gabe-concepcion/
+IT infrastructure, cloud, and cybersecurity | Texas, USA
 
----
+[Portfolio](https://gabeconcepcion.com/) · [GitHub](https://github.com/GabeConcepcion) · [LinkedIn](https://www.linkedin.com/in/gabe-concepcion/)
 
-## Professional Summary
-Technical professional combining software engineering foundations with enterprise IT infrastructure diagnostics, endpoint support, and security detection engineering. Experienced in Windows Server administration, Active Directory/Entra ID, network protocol diagnostics, and hypothesis-driven threat hunting.
+## Professional summary
 
----
+I graduated from Western Governors University with a B.S. in Software Engineering in April 2026. I’m pursuing roles in IT support, systems administration, cloud operations, and cybersecurity. My work includes monitoring Windows sign-ins in Azure, investigating compromised accounts, and building a real-time accessibility system that uses computer vision to control a virtual hockey goalie.
 
 ## Certifications
-- CompTIA Security+ (In Progress)
-- CompTIA A+
-- CompTIA Project+
-- AWS Certified Cloud Practitioner
-- ITIL 4 Foundation
 
----
+- AWS Certified Cloud Practitioner and CompTIA Project+
+- CompTIA Security+ in progress
+- Previously earned CompTIA A+ (expired December 2024) and ITIL 4 Foundation (expired May 2025)
 
-## Technical Competencies
-- Systems & Administration: Windows 10/11, Windows Server, Active Directory, Microsoft Entra ID, Microsoft 365 Admin Center, PowerShell, Event Viewer.
-- Networking & Protocols: TCP/IP, DNS, DHCP, RDP, VPN, NSGs, Packet Inspection, Port Diagnostics.
-- Security & Telemetry: Microsoft Sentinel (SIEM), Kusto Query Language (KQL), Defender for Endpoint (EDR), Tenable Nessus, Sysmon, DISA STIG compliance, MITRE ATT&CK.
+## Featured projects
 
----
+### Azure Honeypot & Sign-In Monitoring
 
-## Featured Infrastructure & Security Labs
-- Azure Cloud SIEM & Telemetry Lab: Provisioned an internet-facing Azure VM honeypot to ingest raw authentication failure logs (Event ID 4625) into Log Analytics; authored custom KQL queries and Sentinel dashboards to map global attacker origins.
-  Repository: https://github.com/GabeConcepcion/Honeypot-Report
-- Technical Reports & DFIR Investigations: Case studies on external RDP compromises (T1021.001), Living-off-the-Land (LotL) execution, and identity breach analysis using Sysmon and Windows Security Event logs.
-  Repository: https://github.com/GabeConcepcion/Threat-Hunting-Reports
+I deployed a Windows virtual machine in Azure and configured network security groups to allow inbound sign-in attempts. Azure Log Analytics collected failed sign-ins recorded as Windows Security Event ID 4625. I wrote Kusto Query Language (KQL) queries to visualize authentication patterns and the estimated locations of source IP addresses in Microsoft Sentinel.
 
-## Autonomous Vision & Goalie Kinematics Engine
-- **Classification:** Closed Source / Applied Systems Engineering
-- **Stack:** Custom YOLO Model, Python, OpenCV, HDMI UVC Video Capture, Predictive Kinematics, Virtual HID Controller Emulation
-- **Summary:** Engineered a real-time autonomous defensive pipeline ingesting live HDMI capture card feeds. Trained a custom YOLO model to detect puck dynamics under strict sub-20ms frame budgets, computing 2D vector trajectories and driving virtual gamepad stick actuation in real time.
+[Azure honeypot deployment report](https://github.com/GabeConcepcion/Honeypot-Report)
+
+### Real-Time Goalie Assistance with Computer Vision
+
+**Original accessibility system (closed source).** I built a Windows application that controls a goalie during offline play in a hockey video game. It processes live 1080p HDMI video, tracks the puck and skaters, anticipates passes and shots, and sends movement commands through a virtual gamepad.
+
+- **Computer vision.** I labeled video frames and trained the initial puck detector with YOLO. The current pipeline uses Python, OpenCV, GPU acceleration, and TrackNet to locate the puck across consecutive frames. Rink markings provide a reference for measuring positions as the camera moves.
+- **Tracking.** OSNet appearance features and a Kalman filter help maintain skater identities. Tracking the stick blade reveals forehand and backhand changes. When the puck disappears behind a skater, the tracker estimates its position from recent motion.
+- **Predictive control.** The HDMI capture setup introduced about 70 ms of delay, just over four frames at 60 fps. The controller uses the shooting angle, puck trajectory, and potential pass receivers to choose a target position.
+- **Reverse engineering and validation.** I used Ghidra to investigate how the software interprets controller input. A Windows test harness compared timed commands with movement in subsequent video frames. In one lateral movement test, the goalie began moving at roughly 33% of analog stick travel.
+
+**Public demonstration.** The staged replay illustrates the tracking overlays. The separate browser simulator uses synthetic puck and skater positions and a simplified controller. Visitors can vary capture delay and shot speed, compare prediction settings, and inspect the decision log. Save percentages describe the visitor’s simulated session only. The original vision models and controller remain private.
+
+[Engineering case study and architecture diagram](https://gabeconcepcion.com/#goalie-case-study) · [Staged replay](https://gabeconcepcion.com/#kinematics-project) · [Interactive browser simulator](https://gabeconcepcion.com/simulator/)
+
+## Security investigations
+
+- [Tracing Lateral Movement Through Remote Desktop](https://github.com/GabeConcepcion/Threat-Hunting-Reports/blob/main/Dissecting-RDP-Compromise.md) — I correlated successful and failed Windows sign-ins with Remote Desktop client logs to reconstruct connections between systems.
+- [Investigating a Compromised Finance Account](https://github.com/GabeConcepcion/Threat-Hunting-Reports/blob/main/Finance-User-Breach.md) — I reviewed sign-in records after a phishing incident and audited account permissions to assess potential exposure.
+
+[All investigation reports](https://github.com/GabeConcepcion/Threat-Hunting-Reports)
+
+## Technical skills
+
+- **Cloud and identity** — Azure Virtual Machines, network security groups, Log Analytics, Microsoft Entra ID, Active Directory.
+- **Systems administration** — Windows 10/11, Windows Server, PowerShell, Event Viewer, Microsoft 365 administration.
+- **Networking** — TCP/IP, DNS, DHCP, RDP, VPN, firewall rules, packet inspection, port diagnostics.
+- **Security monitoring** — Microsoft Sentinel, KQL, SPL, Sysmon, Defender for Endpoint, Tenable Nessus, DISA STIG, MITRE ATT&CK, threat hunting, incident triage.
+- **Engineering** — Python, JavaScript, OpenCV, Ghidra, hardware integration, automated testing, latency analysis.
+
+## Portfolio deployment
+
+I configured GitHub Actions to publish the site to GitHub Pages. The workflow hashes the stylesheet and simulator script so changed files receive new URLs and visitors can retrieve the latest versions through Cloudflare. It also generates the dedicated simulator page for direct sharing.
+
+[Portfolio repository](https://github.com/GabeConcepcion/GabeConcepcion.github.io) · [Deployment workflow](https://github.com/GabeConcepcion/GabeConcepcion.github.io/blob/main/.github/workflows/pages.yml)

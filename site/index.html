@@ -139,7 +139,7 @@
         </div>
         <details id="lab">
           <summary>Engineering View</summary>
-          <p>The simulator generates puck and skater detections. The teal ring marks the estimated puck position on the captured frame. The pink cross marks the goalie’s target. Set capture delay to 70 ms to approximate the hardware setup.</p>
+          <p>The simulator generates puck and skater detections. The teal ring marks the estimated puck position on the captured frame. The pink cross marks the goalie’s target. Set capture delay to 70 ms to approximate the delay from the original HDMI capture card alone. This slider does not model the software’s processing time or jitter.</p>
           <label><input type="checkbox" id="noise">Noisy detections</label>
           <div class="diagnostics">
             <section class="liveRead">
@@ -180,7 +180,7 @@
                   <g class="thin"><ellipse cx="47" cy="43" rx="9" ry="6"/><ellipse cx="91" cy="43" rx="9" ry="6"/></g>
                   <circle class="puck" cx="51" cy="41" r="3"/>
                 </svg>
-                <div><b>HDMI capture</b>Receive 1080p video with about 70 ms of delay.</div>
+                <div><b>HDMI capture</b>The capture card adds about 70 ms of delay to 1080p video.</div>
               </li>
               <li>
                 <svg viewBox="0 0 128 74" aria-hidden="true">
@@ -216,7 +216,8 @@
             <div class="loop-return"><span>Visual feedback</span> Subsequent frames show how far the goalie moved.</div>
           </figure>
           <h4>How capture delay affects positioning</h4>
-          <p>The HDMI capture setup introduced approximately 70 ms of delay. At 60 frames per second, the controller received each image just over four frames after the action occurred.</p>
+          <p><b>The HDMI capture card added about 70 ms of delay.</b> At 60 frames per second, the image was already just over four frames old when the software received it.</p>
+          <p>Once a frame arrived, the software took <b>less than 8 ms</b> to detect and track the puck and skaters, predict the play, and issue a virtual gamepad command. That figure excludes jitter, the variation in timing from frame to frame.</p>
           <p>That delay matters most on a pass across the front of the net. Moving toward the receiver too early leaves the near post exposed. Waiting for the receiver to shoot can leave the goalie halfway across the crease when the puck arrives.</p>
 
           <h4>Puck detection and rink calibration</h4>

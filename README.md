@@ -15,7 +15,7 @@ This repository powers [gabeconcepcion.com](https://gabeconcepcion.com/). The po
 
 A pass across the net forces the goalie to choose when to move. React too early and the puck carrier can shoot into the exposed corner. React too late and the receiver can score before the goalie arrives.
 
-The [browser simulator](goalie/simulator.js) generates puck and skater observations and delivers them to a simplified controller after a configurable delay. The controller estimates the puck’s path from those observations. The original vision models and hardware controller are private.
+The [browser simulator](site/assets/goalie/simulator.js) generates puck and skater observations and delivers them to a simplified controller after a configurable delay. The controller estimates the puck’s path from those observations. The original vision models and hardware controller are private.
 
 ### Try a controlled comparison
 
@@ -40,16 +40,22 @@ The [investigation reports](https://github.com/GabeConcepcion/Threat-Hunting-Rep
 ## Website implementation
 
 - **Hosting** — GitHub Pages with Cloudflare DNS for the custom domain.
-- **Frontend** — HTML, CSS Grid and Flexbox, JavaScript, and Canvas. The [goalie directory](goalie/) contains the simulator, replay, poster, and rink artwork.
+- **Frontend** — HTML, CSS Grid and Flexbox, JavaScript, and Canvas. The [goalie directory](site/assets/goalie/) contains the simulator, replay, poster, and rink artwork.
 - **Typography** — Instrument Serif, DM Sans, and DM Mono.
 - **Metadata** — Schema.org Person data, Open Graph tags, and a canonical URL.
+
+## Local preview
+
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory site` and open [the local portfolio](http://127.0.0.1:8000/).
+
+The [site directory](site/) is the web root. Edit [index.html](site/index.html) for page content, [styles.css](site/assets/css/styles.css) for styling, and [the simulator](site/assets/goalie/simulator.js) for interactive behavior.
 
 ## Deployment & CI/CD
 
 The portfolio is hosted on GitHub Pages with automated
 deployments through GitHub Actions and Cloudflare CDN caching.
 
-The deployment pipeline includes:
+The [Pages workflow](.github/workflows/pages.yml) publishes the contents of `site/` at the domain root. It also copies the previous asset paths into the deployment so cached pages and existing links keep working.
 
 - Automated deployments on commits to the main branch.
 - SHA-256 content hashing for CSS and JavaScript assets.

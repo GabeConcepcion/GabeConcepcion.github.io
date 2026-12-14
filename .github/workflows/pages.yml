@@ -23,24 +23,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Version CSS and simulator URLs in the published copy
+      - name: Prepare the public site
+        working-directory: site
         shell: python
         run: |
           import hashlib
           import re
+          import shutil
           from pathlib import Path
 
           page = Path("index.html")
           html = page.read_text(encoding="utf-8")
-          for asset in ("styles.css", "goalie/simulator.js"):
+          for asset in ("assets/css/styles.css", "assets/goalie/simulator.js"):
               version = hashlib.sha256(Path(asset).read_bytes()).hexdigest()[:12]
               pattern = r'(["\x27])' + re.escape(asset) + r'(?:\?v=[^"\x27]*)?\1'
               html, count = re.subn(pattern, f'"{asset}?v={version}"', html)
               if not count:
                   raise ValueError(f"Missing reference to {asset} in index.html")
           page.write_text(html, encoding="utf-8")
+
+          # Preserve URLs used by cached pages and existing external links.
+          shutil.copytree("assets/goalie", "goalie")
+          for source in ("assets/css/styles.css", "assets/icons/favicon.svg", "assets/icons/apple-touch-icon.png", "../CNAME"):
+              shutil.copyfile(source, Path(source).name)
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v5

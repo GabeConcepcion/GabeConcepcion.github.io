@@ -18,7 +18,7 @@
   const assets={}
   for(const name of ['rink','player','keeper','save']){
     assets[name]=new Image()
-    assets[name].src='goalie/'+name+'.png'
+    assets[name].src='assets/goalie/'+name+'.png'
   }
   function play(){video.play().catch(()=>get('pause').textContent='Play')}
   function pause(){if(video.paused)play();else video.pause()}

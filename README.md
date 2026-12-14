@@ -44,3 +44,15 @@ The [investigation reports](https://github.com/GabeConcepcion/Threat-Hunting-Rep
 - **Typography** — Instrument Serif, DM Sans, and DM Mono.
 - **Metadata** — Schema.org Person data, Open Graph tags, and a canonical URL.
 
+## Deployment & CI/CD
+
+The portfolio is hosted on GitHub Pages with automated
+deployments through GitHub Actions and Cloudflare CDN caching.
+
+The deployment pipeline includes:
+
+- Automated deployments on commits to the main branch.
+- SHA-256 content hashing for CSS and JavaScript assets.
+- Automatic cache invalidation through versioned asset URLs.
+- Build artifact packaging and deployment.
+- Deployment status monitoring through GitHub Actions.

@@ -62,3 +62,14 @@ The [Pages workflow](.github/workflows/pages.yml) publishes the contents of `sit
 - Automatic cache invalidation through versioned asset URLs.
 - Build artifact packaging and deployment.
 - Deployment status monitoring through GitHub Actions.
+
+### Markdown and AI directory
+
+Edit `site/index.html` to update the portfolio. Each Pages build generates [index.md](https://gabeconcepcion.com/index.md)
+and [llms.txt](https://gabeconcepcion.com/llms.txt) before uploading the site.
+The generated files stay out of Git. Only static content is included. Reports loaded
+by JavaScript at runtime are available through the investigation repository link.
+
+To preview locally, install `beautifulsoup4==4.13.4` in a Python environment and run
+`python .github/scripts/build_portfolio.py` from the repository root. When changing
+the card layout or adding a new kind of section, check the selectors in that script.

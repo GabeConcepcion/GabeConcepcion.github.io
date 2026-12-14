@@ -23,6 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Generate index.md and llms.txt from the portfolio
+        run: |
+          python -m venv "$RUNNER_TEMP/portfolio"
+          "$RUNNER_TEMP/portfolio/bin/python" -m pip install beautifulsoup4==4.13.4
+          "$RUNNER_TEMP/portfolio/bin/python" .github/scripts/build_portfolio.py
       - name: Prepare the public site
         working-directory: site
         shell: python

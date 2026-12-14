@@ -47,7 +47,7 @@
       observer.observe(replay)
     }else play()
   }
-  let x=297,y=345,goalie=506,shot=null,last=0,resume=false
+  let x=297,y=300,goalie=506,shot=null,last=0,resume=false
   const stats={on:{saves:0,total:0},off:{saves:0,total:0}}
   function percentage(saves,total){
     return total?Math.round(100*saves/total)+'%':'—'
@@ -73,9 +73,10 @@
     updateStats()
   }
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
-  let carrier=21, teammate={x:710,y:370}, pass=null, animation
+  let carrier=21, pass=null, animation
   // Cycle between the far circle and the slot, staggering depth with the carrier.
-  let routeTime=0
+  // Start wide on the existing route, giving the goalie time to read the first pass.
+  let routeTime=1, teammate=openLane(routeTime)
   function openLane(time){
     const side=carrier===21?1:-1
     const width=195+69*Math.sin(time*1.45)
